@@ -27,7 +27,7 @@
 - **Мережа:** дозволу на інтернет немає; збірка зупиняється, якщо він з'являється.
 - **Шифрування:** особисті дані в базі SQLCipher, ключ у захищеному сховищі телефона; хмарну копію Android вимкнено. Щоб застосунок відкривався миттєво, типово ключ не просить відбитка: хто тримає розблокований телефон, побачить дані. «Моє» можна закрити відбитком чи PIN-кодом, а все стерти — у налаштуваннях («Якщо телефон у чужих руках»). Подробиці — у [PRIVACY.md](PRIVACY.md).
 - **Вміст:** кожна картка має джерело й дату перевірки; що не рецензовано фахівцем, позначено.
-- **Підпис:** справжній APK підписано сертифікатом із відбитком SHA-256 `d00241499cd44d0859c5762a0b4cc317862358c8df3210fc3a0e9473e038a1ac`. Перевірити: `apksigner verify --print-certs sprotyv-<версія>.apk` (з Android SDK Build Tools) має показати саме цей відбиток.
+- **Підпис:** справжній APK підписано сертифікатом із відбитком SHA-256 `D0:02:41:49:9C:D4:4D:08:59:C5:76:2A:0B:4C:C3:17:86:23:58:C8:DF:32:10:FC:3A:0E:94:73:E0:38:A1:AC`. Перевірити без жодного застосунку: `apksigner verify --print-certs sprotyv-<версія>.apk` (з Android SDK Build Tools) має показати саме цей відбиток.
 - **Збірка:** APK збирається з цього коду в GitHub Actions з перевіркою контрольних сум залежностей і підписується лише після схвалення авторки.
 - **Як створено:** код написано за допомогою ШІ (Claude, Anthropic) під керівництвом і з тестуванням авторки.
 - **Застереження:** поради загальні й не замінюють лікаря, рятувальників, офіційних вказівок і сирен.
@@ -65,7 +65,7 @@ The app does not show air alerts: keep the official "Air Alert" app and listen t
 - **Network:** no internet permission; the build stops if one appears.
 - **Encryption:** personal data is in an SQLCipher database with its key in the phone's secure keystore; Android cloud backup is off. So the app opens at once, by default the key asks for no fingerprint: anyone holding the phone unlocked can see the data. "My data" can be locked with a fingerprint or PIN, and everything can be erased in settings ("If the phone is in the wrong hands"). Details: [PRIVACY.md](PRIVACY.md).
 - **Content:** every card names its source and check date; anything not reviewed by a specialist is marked.
-- **Signature:** the genuine APK is signed with a certificate whose SHA-256 fingerprint is `d00241499cd44d0859c5762a0b4cc317862358c8df3210fc3a0e9473e038a1ac`. To check it: `apksigner verify --print-certs sprotyv-<version>.apk` (from the Android SDK Build Tools) must show this fingerprint.
+- **Signature:** the genuine APK is signed with a certificate whose SHA-256 fingerprint is `D0:02:41:49:9C:D4:4D:08:59:C5:76:2A:0B:4C:C3:17:86:23:58:C8:DF:32:10:FC:3A:0E:94:73:E0:38:A1:AC`. To check it without any app: `apksigner verify --print-certs sprotyv-<version>.apk` (from the Android SDK Build Tools) must show this fingerprint.
 - **Build:** the APK is built from this code in GitHub Actions with dependency checksums verified, and signed only after the author's approval.
 - **How it was made:** the code was written with AI (Claude, Anthropic), directed and tested by the author.
 - **Disclaimer:** advice is general and does not replace a doctor, rescuers, official instructions or sirens.
