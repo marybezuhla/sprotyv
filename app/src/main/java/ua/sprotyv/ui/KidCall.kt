@@ -1,6 +1,7 @@
 package ua.sprotyv.ui
 
 import android.content.Context
+import android.os.Build
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
@@ -80,8 +81,10 @@ object KidCall {
                 .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
                 .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
                 .setKeySize(256)
-                // Not readable while the phone itself is locked (a seized phone after its first unlock)
-                .setUnlockedDeviceRequired(true)
+                // Not readable while the phone itself is locked (a seized phone after its first unlock); only from
+                // Android 15, as Android's documentation advises: on Android 12 to 14 such a key cannot be made on a
+                // phone without a screen lock (the note would silently not be kept), and removing the lock deletes it
+                .setUnlockedDeviceRequired(Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM)
                 .build(),
         )
         return gen.generateKey().also { cached = it }
