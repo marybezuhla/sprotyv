@@ -1,47 +1,33 @@
-# Безпека
+# Безпека · Security
 
-## Як повідомити про вразливість
+**Українською**
 
-Будь ласка, **не відкривайте публічне issue**. Скористайтеся приватним звітом GitHub: вкладка **Security → Report a vulnerability** у цьому репозиторії. Звіт бачить лише авторка проєкту.
+**Як повідомити про вразливість.** Приватно, через GitHub: вкладка Security → «Report a vulnerability» у цьому репозиторії. Будь ласка, не пишіть про вразливість у звичайних Issues, поки її не виправлено.
 
-Опишіть, що саме вразливе, як це відтворити і на якій версії застосунку та Android.
+**Строки.**
+- Підтвердження, що звіт отримано, — протягом 3 днів.
+- Критичну вразливість (доступ до зашифрованих даних, виконання чужого коду, підроблене оновлення) виправляю протягом 7 днів.
+- Решту — у найближчому випуску.
 
-## Що обіцяємо
+**Що підтримується.** Лише остання версія з [Releases](https://github.com/marybezuhla/sprotyv/releases/latest). Виправлення виходять новою версією; старі не оновлюються.
 
-- **3 дні:** підтвердимо, що звіт отримано.
-- **7 днів:** виправимо критичну вразливість (доступ до зашифрованих даних, виконання чужого коду, підміна оновлення) і випустимо нову версію.
-- **Інші вразливості:** виправимо в найближчому випуску.
-- Після виправлення подякуємо вам в описі випуску, якщо ви не проти.
+**Мінімальна версія Android — 12** (API 31): лише з неї є те, на чому тримається захист «Мого»: надійне сховище ключів із прив'язкою до відбитка чи PIN, заборона знімків і показу в «недавніх» на захищених екранах, явно закриті для інших застосунків компоненти, точніший контроль сповіщень на заблокованому екрані. Старші версії здебільшого вже не отримують оновлень безпеки.
 
-## Що підтримується
-
-Лише **остання версія** зі сторінки [Releases](https://github.com/marybezuhla/sprotyv/releases). Перевірити, що APK справжній: `apksigner verify --print-certs sprotyv-<версія>.apk`, відбиток сертифіката SHA-256 має бути `d00241499cd44d0859c5762a0b4cc317862358c8df3210fc3a0e9473e038a1ac`.
-
-## Мінімальна версія Android: 12
-
-Android 12 (API 31) і новіші дають те, на чому тримається захист «Мого»: надійне сховище ключів із прив'язкою до відбитка чи PIN, заборону знімків і показу в «недавніх» на захищених екранах, явно закриті для інших застосунків компоненти, точніший контроль сповіщень на заблокованому екрані. На старіших версіях ці гарантії дати не можна, а оновлень безпеки від виробників вони здебільшого вже не отримують.
+**Як перевірити, що APK справжній.** Сертифікат підпису має SHA-256 `D0:02:41:49:9C:D4:4D:08:59:C5:76:2A:0B:4C:C3:17:86:23:58:C8:DF:32:10:FC:3A:0E:94:73:E0:38:A1:AC`. Перевірка: `apksigner verify --print-certs sprotyv-<версія>.apk` (apksigner є в Android SDK Build Tools).
 
 ---
 
-# Security
+**In English**
 
-## How to report a vulnerability
+**How to report a vulnerability.** Privately, through GitHub: the Security tab → Report a vulnerability in this repository. Please do not describe it in public Issues until it is fixed.
 
-Please **do not open a public issue**. Use GitHub's private report: the **Security → Report a vulnerability** tab of this repository. Only the project's author sees it.
+**Timelines.**
+- Receipt is confirmed within 3 days.
+- A critical vulnerability (access to encrypted data, running someone else's code, a forged update) is fixed within 7 days.
+- Others in the next release.
 
-Describe what is vulnerable, how to reproduce it, and which app and Android versions.
+**Supported versions.** Only the latest one in [Releases](https://github.com/marybezuhla/sprotyv/releases/latest). Fixes come as a new version; older ones are not updated.
 
-## What we promise
+**Minimum Android version: 12** (API 31). Only from there is there what the protection of My data relies on: a reliable keystore bound to fingerprint or PIN, blocking screenshots and the recent-apps picture on protected screens, components explicitly closed to other apps, finer control of lock-screen notifications. Older versions mostly no longer get security updates.
 
-- **3 days:** we confirm we received the report.
-- **7 days:** we fix a critical vulnerability (access to encrypted data, running someone else's code, a forged update) and release a new version.
-- **Other vulnerabilities:** fixed in the next release.
-- After the fix we thank you in the release notes, if you wish.
-
-## What is supported
-
-Only the **latest version** on the [Releases](https://github.com/marybezuhla/sprotyv/releases) page. To check an APK is genuine: `apksigner verify --print-certs sprotyv-<version>.apk`; the certificate's SHA-256 must be `d00241499cd44d0859c5762a0b4cc317862358c8df3210fc3a0e9473e038a1ac`.
-
-## Minimum Android version: 12
-
-Android 12 (API 31) and newer provide what the protection of My data relies on: a reliable keystore bound to fingerprint or PIN, blocking screenshots and the recent-apps picture on protected screens, components explicitly closed to other apps, finer control of lock-screen notifications. Older versions cannot give these guarantees and mostly no longer get security updates from their makers.
+**How to check that an APK is genuine.** The signing certificate's SHA-256 is `D0:02:41:49:9C:D4:4D:08:59:C5:76:2A:0B:4C:C3:17:86:23:58:C8:DF:32:10:FC:3A:0E:94:73:E0:38:A1:AC`. Check: `apksigner verify --print-certs sprotyv-<version>.apk` (apksigner comes with the Android SDK Build Tools).
