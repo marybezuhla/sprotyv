@@ -1,1 +1,0 @@
-Sprotyv 1.3.1. Requires Android 12 or newer.
